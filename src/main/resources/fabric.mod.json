@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "maracuja",
+  "version": "1.0.0",
+  "name": "Maracuja Speedrun Tools",
+  "description": "HUD, splits e treinos para speedrun.",
+  "environment": "client",
+  "entrypoints": { "client": ["br.maracuja.speedrun.Maracuja"] },
+  "depends": { "minecraft": "1.16.1", "fabricloader": ">=0.14.0", "fabric": "*" }
+}
