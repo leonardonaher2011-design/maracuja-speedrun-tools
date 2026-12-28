@@ -11,7 +11,7 @@ import java.util.function.BooleanSupplier;
 
 /** Menu do mod: HUD, treino, calculadora do Nether e recordes. */
 public class MenuScreen extends Screen {
-    private enum Tab { HUD, TREINO, NETHER, RECORDES }
+    private enum Tab { HUD, TREINO, MLG, NETHER, RECORDES }
 
     private static Tab tab = Tab.HUD;
     private TextFieldWidget xField, zField;
@@ -26,7 +26,7 @@ public class MenuScreen extends Screen {
         xField = zField = null;
         int i = 0;
         for (Tab t : Tab.values())
-            button(width / 2 - 162 + i++ * 82, 24, 80, (tab == t ? "§d" : "") + t.name(), () -> {
+            button(width / 2 - 162 + i++ * 65, 24, 63, (tab == t ? "§d" : "") + t.name(), () -> {
                 tab = t;
                 reopen();
             });
@@ -49,11 +49,34 @@ public class MenuScreen extends Screen {
             });
         } else if (tab == Tab.TREINO) {
             int row = 0;
-            for (Training.Type t : Training.Type.values())
+            for (Training.Type t : Training.Type.values()) {
+                if (t == Training.Type.MLG) continue;
                 button(width / 2 - 75, 56 + row++ * 24, 150, "Treinar " + t.name(), () -> {
                     client.openScreen(null);
                     Maracuja.training.start(client, t);
                 });
+            }
+        } else if (tab == Tab.MLG) {
+            for (int m = 0; m < Training.MLGS.length; m++) {
+                int index = m;
+                button(width / 2 - 152 + m % 2 * 154, 48 + m / 2 * 20, 150, Training.MLGS[m][0], () -> {
+                    client.openScreen(null);
+                    Maracuja.training.startMlg(client, index);
+                });
+            }
+            button(width / 2 + 2, 48 + 6 * 20, 150, "§dAleatório", () -> {
+                client.openScreen(null);
+                Maracuja.training.startMlg(client, new java.util.Random().nextInt(Training.MLGS.length));
+            });
+            Training tr = Maracuja.training;
+            button(width / 2 - 152, 48 + 7 * 20, 150, "Altura -10 (atual: " + tr.height + ")", () -> {
+                tr.height = Math.max(30, tr.height - 10);
+                reopen();
+            });
+            button(width / 2 + 2, 48 + 7 * 20, 150, "Altura +10", () -> {
+                tr.height = Math.min(120, tr.height + 10);
+                reopen();
+            });
         } else if (tab == Tab.NETHER) {
             xField = field(width / 2 - 105, "X");
             zField = field(width / 2 + 5, "Z");
